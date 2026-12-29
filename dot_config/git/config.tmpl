@@ -5,6 +5,9 @@
   ui = true # Enable color in git status, diff, etc.
 [core]
   editor = nvim
+  pager = diff-so-fancy | less --tabs=4 -RF
+[interactive]
+  diffFilter = diff-so-fancy --patch
 [alias]
   co = checkout
   # Count commits by author (descending order)
@@ -26,7 +29,7 @@
   defaultRemote = origin
 [grep]
   lineNumber = true
-# Always use SSH instead of HTTPS
+# Always use HTTPS instead of the (insecure) git protocol
 [url "https://github.com/"]
   insteadOf = git://github.com/
 
