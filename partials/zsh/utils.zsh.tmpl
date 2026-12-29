@@ -59,8 +59,7 @@ alias gl="git log --oneline --decorate --graph"
 alias gg="git grep --break --heading --line-number"
 # Copy current branch name to clipboard
 alias gbcp="git rev-parse --abbrev-ref HEAD | tr -d '\n' | clipcopy"
-# Push/pull current branch to/from origin.
-alias gpush="git push origin \$(git rev-parse --abbrev-ref HEAD)"
+# Pull current branch from origin (git push already targets it by default).
 alias gpull="git pull origin \$(git rev-parse --abbrev-ref HEAD)"
 
 # Kill all processes with a command matching the search term (asks first).
@@ -132,14 +131,11 @@ function nuke_homebrew() {
 
 function update() {
   [[ -n "$os_update_cmd" ]] && eval "$os_update_cmd"
-  gem update --system && \
-    gem update && \
-    mise up && \
+  mise up && \
     cm upgrade
 }
 
 function cleanup() {
   [[ -n "$os_cleanup_cmd" ]] && eval "$os_cleanup_cmd"
-  gem cleanup && \
-    mise prune -y
+  mise prune -y
 }
