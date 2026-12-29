@@ -11,3 +11,5 @@
 .zsh_history
 # Delete cruft created by that garbage Terminal.app
 .zsh_sessions
+# LazyVim starter example, no longer tracked.
+.config/nvim/lua/plugins/example.lua
