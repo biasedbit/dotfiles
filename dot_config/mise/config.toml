@@ -5,7 +5,10 @@
   ripgrep = "latest"
   neovim = "latest"
   lazygit = "latest"
-  ruby = "3.4"       # global ruby required for custom ls (in utils.zsh partial)
+  uv = "latest"
+  ruby = "3.4"              # ruby runtime for the gem: backend below
+  "gem:colorls" = "latest"  # fancy ls used by the custom ls (in utils.zsh partial)
 
 [settings]
-  ruby.default_packages_file = "~/.config/mise/default-gems"
+  # Only tools listed here read version files like .ruby-version (none do).
+  idiomatic_version_file_enable_tools = []
