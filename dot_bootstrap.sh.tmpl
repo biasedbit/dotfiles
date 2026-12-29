@@ -2,31 +2,38 @@
 set -e
 
 # Script to initialize a new dev environment.
-# Env pre-requisites: sh, curl
+# Env pre-requisites: sh, curl (and zsh, on linux)
+
+# Where chezmoi & other user tools are.
+export PATH="$HOME/.local/bin:$PATH"
 
 {{- if eq .chezmoi.os "darwin" }}
 # No thanks, brew.
-HOMEBREW_NO_ANALYTICS=1
-{{- end }}
+export HOMEBREW_NO_ANALYTICS=1
 
-# Install starship for pretty prompt.
-curl -fsSL https://starship.rs/install.sh | sh -s -- -y
-
-target_shell="`which zsh`"
-
-{{- if eq .chezmoi.os "darwin" }}
 # On macos use homebrew's zsh.
 target_shell="/opt/homebrew/bin/zsh"
 
 # Install homebrew and all the packages in Brewfile.
-# (in non-interactive mode to skip user confirmations)
+# (in non-interactive mode to skip user confirmations; needs sudo pre-authorized)
+sudo -v
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew bundle install --file $HOME/.local/share/chezmoi/Brewfile || true
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew bundle install --file "$HOME/.local/share/chezmoi/Brewfile" ||
+  echo "⚠️  Some Brewfile entries failed to install; continuing." >&2
 
 # chsh fails if target shell is not in /etc/shells; put it there (if not already)
 if ! grep -q "$target_shell" /etc/shells; then
   echo "$target_shell" | sudo tee -a /etc/shells >/dev/null
 fi
+{{- else }}
+if ! target_shell="$(command -v zsh)"; then
+  echo "zsh not found; install it and try again." >&2
+  exit 1
+fi
+
+# Installs to ~/.local/bin (on macos it comes from the Brewfile).
+command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
 {{- end }}
 
 # --- zsh setup
@@ -44,9 +51,7 @@ fi
 # NB: Must run after host-specific setup to ensure system deps are installed.
 mise install
 
-# Switch to target shell for current session if not already running it.
-if [ "`ps -p $$ -o comm=`" != "zsh" ]; then
-  exec "$target_shell"
-fi
-
 echo "🎉 Bootstrapped!"
+
+# Switch to target shell for current session.
+exec "$target_shell" -l

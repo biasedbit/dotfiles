@@ -5,8 +5,8 @@
 sh -c "$(curl -fsSL https://chezmoi.io/get)" -- -b ~/.local/bin
 
 # Initialize dotfiles
-chezmoi init --apply biasedbit/dotfiles
+~/.local/bin/chezmoi init --apply biasedbit/dotfiles
 
 # Bootstrap the environment
-sh .bootstrap.sh
+sh ~/.bootstrap.sh
 ```
