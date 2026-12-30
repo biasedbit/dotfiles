@@ -11,8 +11,12 @@ brew 'libyaml' # rubybuild assumes this exists.
 # Handle the rest of the tools/runtimes with mise.
 brew 'mise'
 
-# Container runtime; stays in brew because it depends on lima.
+# Containers: colima is the runtime (depends on lima), the rest is docker's cli.
 brew 'colima'
+brew 'docker'
+brew 'docker-buildx'
+brew 'docker-compose'
+brew 'docker-credential-helper'
 
 # mise has no macos build of btop.
 brew 'btop'
@@ -26,7 +30,6 @@ cask 'google-drive'
 cask 'sublime-text'
 cask 'visual-studio-code'
 cask 'tailscale-app'
-cask 'docker-desktop'
 cask 'betterdisplay'
 cask 'rectangle'
 cask 'appcleaner'
