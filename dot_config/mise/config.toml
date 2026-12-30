@@ -9,7 +9,6 @@
   gh = "latest"
   git-lfs = "latest"
   "github:so-fancy/diff-so-fancy" = "latest"  # git pager (in git config)
-  k9s = "latest"
   flyctl = "latest"
   uv = "latest"
   ruby = "3.4"              # ruby runtime for the gem: backend below

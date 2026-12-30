@@ -20,7 +20,6 @@ brew 'btop'
 # --- Apps
 cask_args appdir: '/Applications'
 cask 'iterm2'
-cask 'ghostty'
 cask 'google-chrome'
 cask 'fork'
 cask 'google-drive'
@@ -31,7 +30,6 @@ cask 'docker-desktop'
 cask 'betterdisplay'
 cask 'rectangle'
 cask 'appcleaner'
-cask 'transmission'
 
 # --- Fonts
 cask 'font-sauce-code-pro-nerd-font'
